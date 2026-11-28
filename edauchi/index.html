@@ -63,7 +63,8 @@ function link(p){
 }
 function draw(){
   const p=path(),t=thing(p);
-  scene.textContent=t?t+'がある。':'道が二つに分かれている。';
+  scene.textContent='';
+  for(const part of (t?[t,'がある。']:['道が二つに','分かれている。'])){const s=document.createElement('span');s.style.whiteSpace='nowrap';s.textContent=part;scene.append(s);}
   ways.textContent='';
   if(p.length<DEPTH){ways.append(link(p+'l'),link(p+'r'));}
   else{

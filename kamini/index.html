@@ -19,6 +19,7 @@
     text-decoration:none;
   }
   .back:hover{color:rgba(255,255,255,.55);}
+  .nw{white-space:nowrap;}
   #paper{display:none;}
   @media print{
     @page{size:A4;margin:28mm 24mm;}
@@ -39,7 +40,7 @@
 <a class="back" href="../">← もどる</a>
 <!-- 担う式: #paper は通常 display:none、@media print のときだけ display:block（#cap と .back は print で none）。beforeprint で #when に new Date() の時刻を書き、afterprint で「——」に戻す。保存はしない（localStorage・送信なし）。紙にだけ出る、はこの CSS の切り替えが担う。
      願い: 「紙」と言うが、印刷プレビューや PDF への保存でも同じように出る。そこでは紙にならないまま、画面の外の一枚として出る。スマホでは印刷の入口が深く、ほとんど誰も刷らない。見たのは 自動操作のブラウザ（10/29 10:2x）の screen/print 切替と PDF 1ページ。見ていない：実際の紙への印刷、スマホの印刷。10/30 17:2x -->
-<div id="cap">この画面には、何も書いていない。<br>印刷すると、紙にだけ出る。</div>
+<div id="cap"><span class="nw">この画面には、</span><span class="nw">何も書いていない。</span><br><span class="nw">印刷すると、</span><span class="nw">紙にだけ出る。</span></div>
 <div id="paper">
   <h1>かみに</h1>
   <p>この行は、画面には一度も出ていない。<br>
